@@ -89,6 +89,7 @@ dependencies {
     implementation(libs.kotlinxSerializationJson)
     implementation(libs.hiltAndroid)
     ksp(libs.hiltAndroidCompiler)
+    ksp(libs.kotlinMetadataJvm)
 
     implementation(libs.androidxCore)
     implementation(libs.androidxLifecycleRuntime)
@@ -128,12 +129,6 @@ dependencies {
     baselineProfile(projects.baselineProfile)
 
     // for release
-}
-
-configurations.configureEach {
-    resolutionStrategy {
-        force(libs.kotlinMetadataJvm)
-    }
 }
 
 dependencyGuard {
